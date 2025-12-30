@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjiv Gautam | System Log</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --text: #c9d1d9;
+            --accent: #58a6ff; 
+            --success: #3fb950; 
+            --warning: #d29922; 
+            --dim: #8b949e;
+            --font: 'Courier New', Courier, monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            border-bottom: 1px solid #30363d;
+            padding-bottom: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .role { color: var(--accent); font-weight: bold; }
+        
+        .status-box {
+            margin-top: 1rem;
+            background: rgba(255,255,255,0.03);
+            padding: 1rem;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+        }
+
+        .stat-row { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+        .stat-label { color: var(--dim); }
+        .stat-value { font-weight: bold; }
+        
+        #uptime-counter { color: var(--success); text-shadow: 0 0 5px rgba(63, 185, 80, 0.4); }
+        
+        .skills-container {
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+        .skill-array { color: var(--warning); word-break: break-all; }
+
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid #30363d;
+        }
+
+        .event {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 1.5rem;
+            opacity: 0; 
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .event::before {
+            content: '';
+            position: absolute;
+            left: -27px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: var(--bg);
+            border: 2px solid var(--dim);
+            border-radius: 50%;
+        }
+
+        .event.current::before {
+            background: var(--success);
+            border-color: var(--success);
+            box-shadow: 0 0 8px var(--success);
+        }
+
+        .date {
+            font-size: 0.85rem;
+            color: var(--dim);
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+
+        .title {
+            font-size: 1.1rem;
+            color: var(--text);
+            font-weight: bold;
+        }
+
+        .company { color: var(--accent); }
+        
+        .desc {
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--dim);
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-right: 5px;
+            margin-top: 5px;
+            color: var(--text);
+        }
+
+        /* Easter Egg for Man Utd */
+        .red-devil { color: #da291c; font-weight: bold; }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 15px;
+            background: var(--success);
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>root@sanjiv_gautam:~# <span class="cursor"></span></h1>
+        <p class="role">Software Engineer // Full Stack (sanjivgautam@proton.me)</p>
+        
+        <div class="status-box">
+            <div class="stat-row">
+                <span class="stat-label">System Status:</span>
+                <span class="stat-value" style="color: var(--success)">ONLINE</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Uptime (Age):</span>
+                <span class="stat-value" id="uptime-counter">Calculating...</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Location:</span>
+                <span class="stat-value">Dhulikhel, Nepal</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Personal Interest:</span>
+                <span class="stat-value">Football</span>
+            </div>
+        </div>
+
+        <div class="skills-container">
+            <span class="stat-label">Loaded_Modules (Skills):</span><br>
+            <span class="skill-array">
+                ["Next.js", "Node.js", "Python","AI","Automation","Scraping"]
+            </span>
+        </div>
+    </header>
+
+    <main id="timeline-container" class="timeline">
+        </main>
+
+    <script>
+        const birthDate = new Date('2000-03-07T04:00:00'); 
+
+        const timelineData = [
+            {
+                date: "Current",
+                title: "Independent Software Engineer",
+                company: "Personal Projects",
+                desc: "Currently working with <i>seoinsights.app</i> and some mobile apps",
+                tags: ["Next.js", "SEO", "iOS"],
+                current: true
+            },
+            {
+                date: "2024 (Freelance)",
+                title: "Full Stack Developer",
+                company: "Upgiant (AnsweringDesk)",
+                desc: "Freelance engagement developing core features for the platform.",
+                tags: ["Web Dev", "Freelance"]
+            },
+            {
+                date: "2023 - 2024 (3 Mos)",
+                title: "Freelance Developer",
+                company: "FastKey.com",
+                desc: "Short-term intensive development contract.",
+                tags: ["Full Stack", "Optimization"]
+            },
+            {
+                date: "Mar 2021 - July 2025",
+                title: "Software Engineer",
+                company: "Fusemachines (flo.io)",
+                desc: "Responsible for payment integration (FE engineer)",
+                tags: ["Full Time", "Enterprise"]
+            },
+            {
+                date: "2016 - 2020",
+                title: "Bachelor in Computer Engineering",
+                company: "Kathmandu University",
+                desc: "Met few people, learned few things, and moved on",
+                tags: ["Education", "Engineering"]
+            },
+            {
+                date: "Mar 07, 2000",
+                title: "System Initialization",
+                company: "Origin",
+                desc: "Sanjiv Gautam instance created successfully",
+                tags: ["v1.0.0"]
+            }
+        ];
+
+        // --- UPTIME LOGIC ---
+        function updateUptime() {
+            const now = new Date();
+            const diff = now - birthDate;
+
+            const seconds = Math.floor(diff / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const hours = Math.floor(minutes / 60);
+            const days = Math.floor(hours / 24);
+            const years = Math.floor(days / 365.25);
+
+            const remainingDays = Math.floor(days % 365.25);
+            const remainingHours = hours % 24;
+            const remainingMinutes = minutes % 60;
+            const remainingSeconds = seconds % 60;
+
+            const timeString = `${years}y ${remainingDays}d ${remainingHours}h ${remainingMinutes}m ${remainingSeconds}s`;
+            document.getElementById('uptime-counter').innerText = timeString;
+        }
+
+        setInterval(updateUptime, 1000);
+        updateUptime(); // Initial call
+
+        // --- TIMELINE RENDERER ---
+        const container = document.getElementById('timeline-container');
+
+        timelineData.forEach((item, index) => {
+            const el = document.createElement('div');
+            el.className = `event ${item.current ? 'current' : ''}`;
+            
+            // Build tags HTML
+            const tagsHtml = item.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+
+            el.innerHTML = `
+                <span class="date">${item.date}</span>
+                <div class="title">${item.title} <span class="company">@ ${item.company}</span></div>
+                <div class="desc">${item.desc}</div>
+                <div style="margin-top:5px;">${tagsHtml}</div>
+            `;
+            container.appendChild(el);
+
+            // Staggered Animation
+            setTimeout(() => {
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            }, index * 150); // 150ms delay between each item
+        });
+    </script>
+</body>
+</html>
